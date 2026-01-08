@@ -1,0 +1,35 @@
+#!/bin/bash
+
+# --- Paramètres ---
+REPO_NAME="mon-projet"          # Smiya dyal repository
+GITHUB_URL="https://github.com/salahzine/mon-projet.git"  # Lien dyal repository
+COMMIT_MSG="Initial commit"     # Message dyal commit
+
+# --- Step 1: Création dyal dossier local ---
+echo "Création dyal dossier local..."
+mkdir -p $REPO_NAME
+cd $REPO_NAME || exit
+
+# --- Step 2: Initialize git ---
+echo "Initialisation dyal git..."
+git init
+
+# --- Step 3: Créer README.md ---
+echo "# $REPO_NAME" > README.md
+
+# --- Step 4: Ajouter kolchi w commit ---
+echo "Ajout dyal files w commit..."
+git add .
+git commit -m "$COMMIT_MSG"
+
+# --- Step 5: Link b GitHub w push ---
+echo "Link b GitHub w push..."
+git remote add origin $GITHUB_URL
+
+# Vérifier branch default (main)
+git branch -M main
+
+# Push l GitHub
+git push -u origin main
+
+echo "✅ Projet pushi l GitHub b success!"
