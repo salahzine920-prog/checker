@@ -1,0 +1,62 @@
+#!/bin/bash
+
+# --- Auteur: Salah Zine ---
+# --- Script: Auto push projects Pentesting & Réseau to GitHub ---
+
+# Liste dyal projets li andek (dir smiyat l dossiers dyalek hna)
+PENTEST_PROJECTS=("AD-Attack-Lab" "Web-Vulnerability-Scanner" "PrivilegeEscalation-Toolkit")
+RESEAU_PROJECTS=("Network-Monitoring" "Cisco-Lab" "Huawei-Config")
+
+# Base URL GitHub (changeha b username dyalek)
+GITHUB_BASE="https://github.com/salahzine"
+
+# --- Fonction push projet ---
+push_project () {
+  local PROJECT_NAME=$1
+  local CATEGORY=$2
+  local URL="$GITHUB_BASE/$PROJECT_NAME.git"
+
+  echo "---------------------------------------------"
+  echo "🚀 Push projet: $PROJECT_NAME (Category: $CATEGORY)"
+  echo "---------------------------------------------"
+
+  # Création dossier si makaynch
+  mkdir -p "$CATEGORY/$PROJECT_NAME"
+  cd "$CATEGORY/$PROJECT_NAME" || exit
+
+  # Initialiser git
+  git init -q
+
+  # Créer README
+  echo "# $PROJECT_NAME" > README.md
+  echo "Category: $CATEGORY" >> README.md
+  echo "Project pushed automatically by Salah Zine 🚀" >> README.md
+
+  # Ajouter w commit
+  git add .
+  git commit -m "Initial commit for $PROJECT_NAME" -q
+
+  # Lier b GitHub repository
+  git remote add origin "$URL"
+  git branch -M main
+
+  # Push
+  git push -u origin main
+
+  # Revenir l dossier original
+  cd - >/dev/null
+}
+
+# --- Pentesting Projects ---
+echo "====== 🔐 PENTESTING PROJECTS ======"
+for PROJECT in "${PENTEST_PROJECTS[@]}"; do
+  push_project "$PROJECT" "Pentesting"
+done
+
+# --- Réseau Projects ---
+echo "====== 🌐 RESEAU PROJECTS ======"
+for PROJECT in "${RESEAU_PROJECTS[@]}"; do
+  push_project "$PROJECT" "Reseau"
+done
+
+echo "✅ Tous les projets de Salah Zine ont été poussés avec succès !"
